@@ -290,7 +290,10 @@ export async function build({ check = false } = {}) {
     // a resolver's page asks its own questions first; the FAQ data has only those, the test page all the general ones
     const own = r ? resolverDocs(r, T, lang, slug) : [], docs = r ? [...own, ...generalRp] : general;
     const title = ST ? T("sp_title") : r ? fillL(lang, T("rp_title"), { name, ip: r.udp ? fillL(lang, T("rp_ip"), { ip: r.udp[0] }) : "", protos: ["DoH", r.dot && "DoT"].filter(Boolean).join("/") }) : T("seo_title");
-    const desc = ST ? T("sp_desc") : r ? fillL(lang, T("rp_desc"), { name, n: RESOLVERS.length }) : T("seo_desc");
+    // a resolver's own description when it has one (these say who runs it and where, with its AS number), else the
+    // shared one; the AS number comes from src/about.mjs, never typed twice
+    const ownDesc = r && ("rp_desc_" + r.id) in d ? T("rp_desc_" + r.id) : null;
+    const desc = ST ? T("sp_desc") : r ? fillL(lang, ownDesc || T("rp_desc"), { name, n: RESOLVERS.length, as: ABOUT[r.id].as ?? "" }) : T("seo_desc");
     const kw = r ? [fillL(lang, T("rp_kw"), { name }), ...(r.udp || []), r.dot, name !== r.name && r.name].filter(Boolean).join(", ") : T("seo_kw");
     const h1 = ST ? T("sp_h1") : r ? fillL(lang, T("rp_h1"), { name }) : T("h1");
     const alts = langs.map(([l, sl]) => `<link rel="alternate" hreflang="${l}" href="${SITE + pathOf(sl, focus)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${SITE + pathOf("", focus)}">`;
