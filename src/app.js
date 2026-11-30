@@ -234,7 +234,7 @@ import { authFetch } from "./auth.mjs";
     $$(".win-m li").forEach(li => { li.querySelector("b").className = ""; li.querySelector("b").textContent = "–"; });
     useOpen(false); $(".use-w").classList.remove("on");
     $("#winK").textContent = t(FOCUS ? "f_run" : "lead_k");
-    $("#alt").innerHTML = "&nbsp;"; $("#altM").innerHTML = "&nbsp;";
+    $("#alt").innerHTML = "&nbsp;"; $("#altM").innerHTML = "";
   }
 
   // put the rows in order: fastest DoH first, then the ones with no answer yet, then the ones that didn't answer.
@@ -320,7 +320,10 @@ import { authFetch } from "./auth.mjs";
     if (final && CC === "CN") lines.push(t("cn_note"));
     // the same line twice: the hero's, and (on phones) the copy inside the results card below the first screen (#151 第 2 条)
     const altHTML = lines.join(" ") || "&nbsp;";
-    $("#alt").innerHTML = altHTML; $("#altM").innerHTML = altHTML;
+    $("#alt").innerHTML = altHTML;
+    // the copy below the results heading takes its height only when it has something to say: it is off the first
+    // screen, and an empty 42px gap above the results is worse than the shift of it appearing there
+    $("#altM").innerHTML = lines.join(" ") || "";
     return rs;
   }
   let heroQueued = false;

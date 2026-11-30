@@ -235,7 +235,8 @@ details.rblk > summary { cursor: pointer; font-size: 13px; color: var(--ink); }
      the largest thing painted (#151 第 2 条: 18% of mobile loads, p75 4.6 s). Both copies exist from the first paint,
      so moving between widths shifts nothing. */
   .hero .alt { display: none; }
-  .alt-m { height: 3.2em; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .alt-m:empty { display: none; }
+  .alt-m:not(:empty) { height: auto; min-height: 3.2em; white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
   .win-m li { padding: 0 10px; }
   .win-m b { font-size: 18px; }
   /* phones: rank, name, DoH, UDP ≈; the rest is in the row's details and the hero */
