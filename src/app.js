@@ -234,7 +234,7 @@ import { authFetch } from "./auth.mjs";
     $$(".win-m li").forEach(li => { li.querySelector("b").className = ""; li.querySelector("b").textContent = "–"; });
     useOpen(false); $(".use-w").classList.remove("on");
     $("#winK").textContent = t(FOCUS ? "f_run" : "lead_k");
-    $("#alt").innerHTML = "&nbsp;";
+    $("#alt").innerHTML = "&nbsp;"; $("#altM").innerHTML = "&nbsp;";
   }
 
   // put the rows in order: fastest DoH first, then the ones with no answer yet, then the ones that didn't answer.
@@ -318,7 +318,9 @@ import { authFetch } from "./auth.mjs";
     const lines = [];
     if (udp && udp.r !== win && !FOCUS) lines.push(t("alt_udp", { name: `<b>${esc(udp.r.name)}</b>`, ms: fmt(ms(udp.x)), ips: esc(udp.r.udp.join(", ")) }));
     if (final && CC === "CN") lines.push(t("cn_note"));
-    $("#alt").innerHTML = lines.join(" ") || "&nbsp;";
+    // the same line twice: the hero's, and (on phones) the copy inside the results card below the first screen (#151 第 2 条)
+    const altHTML = lines.join(" ") || "&nbsp;";
+    $("#alt").innerHTML = altHTML; $("#altM").innerHTML = altHTML;
     return rs;
   }
   let heroQueued = false;
