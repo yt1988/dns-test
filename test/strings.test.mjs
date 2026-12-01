@@ -69,3 +69,19 @@ test("the page gets the plural forms only some languages have (Russian's _few)",
   const s = await read("public/assets/" + f);
   for (const k of ["emb_down_few", "card_sub_few", "card_sub_one"]) assert.ok(s.includes(`"${k}":`), k);
 });
+
+// Chinese and Latin text in the same sentence need a space between them, or search results and the page read
+// "给阿里 DNS测速" as one blob. The names come from src/about.mjs, so check the rendered sentence, not the template.
+test("Chinese descriptions keep a space between Chinese and Latin text", async () => {
+  const { titleOf } = await import("../src/about.mjs");
+  const { RESOLVERS } = await import("../src/resolvers.mjs");
+  const gap = /[一-鿿][A-Za-z0-9]|[A-Za-z0-9][一-鿿]/;
+  for (const lang of ["zh-CN", "zh-TW"]) {
+    const d = (await import(`../src/i18n/${lang}.mjs`)).default;
+    for (const r of RESOLVERS) {
+      const key = `rp_desc_${r.id}` in d ? `rp_desc_${r.id}` : "rp_desc";
+      const s = d[key].split("{name}").join(titleOf(r, lang)).split("{as}").join("45102");
+      assert.doesNotMatch(s, gap, `${lang} ${r.id}: ${s}`);
+    }
+  }
+});
