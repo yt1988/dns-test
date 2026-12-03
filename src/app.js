@@ -234,7 +234,9 @@ import { authFetch } from "./auth.mjs";
     $$(".win-m li").forEach(li => { li.querySelector("b").className = ""; li.querySelector("b").textContent = "–"; });
     useOpen(false); $(".use-w").classList.remove("on");
     $("#winK").textContent = t(FOCUS ? "f_run" : "lead_k");
-    $("#alt").innerHTML = "&nbsp;"; $("#altM").innerHTML = "";
+    $("#alt").innerHTML = "&nbsp;";
+    // the phone copy lives in the results card, which a resolver's own page replaces: write it only when it is there
+    const altM = $("#altM"); if (altM) altM.innerHTML = "";
   }
 
   // put the rows in order: fastest DoH first, then the ones with no answer yet, then the ones that didn't answer.
@@ -323,7 +325,7 @@ import { authFetch } from "./auth.mjs";
     $("#alt").innerHTML = altHTML;
     // the copy below the results heading takes its height only when it has something to say: it is off the first
     // screen, and an empty 42px gap above the results is worse than the shift of it appearing there
-    $("#altM").innerHTML = lines.join(" ") || "";
+    const altM = $("#altM"); if (altM) altM.innerHTML = lines.join(" ") || "";
     return rs;
   }
   let heroQueued = false;

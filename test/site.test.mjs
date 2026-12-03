@@ -36,6 +36,16 @@ test("every resolver has its row and its icon before any answer", async () => {
   for (const r of RESOLVERS) await access(new URL(`../public/icons/${r.id}.png`, import.meta.url));
 });
 
+// the phone copy of the fast-plain-DNS line sits in the results card, which a resolver's own page replaces. Writing
+// to it without checking threw "Cannot set properties of null" on every resolver page (#156).
+test("the phone copy is optional: a resolver's page has no results card", async () => {
+  const home = await page(""), sub = await readFile(new URL("../public/cloudflare/index.html", import.meta.url), "utf8");
+  assert.ok(home.includes('id="altM"'));
+  assert.ok(!sub.includes('id="altM"'), "the results card is replaced on a resolver's page");
+  const js = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
+  assert.ok(!/\$\("#altM"\)\./.test(js), "write to #altM only after checking it is there");
+});
+
 test("the CSP lets the page reach every resolver it asks", async () => {
   const hd = await readFile(new URL("../public/_headers", import.meta.url), "utf8");
   for (const o of ORIGINS) assert.ok(hd.includes(" " + o), o);
